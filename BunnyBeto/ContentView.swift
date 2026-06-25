@@ -6,17 +6,43 @@
 //
 
 import SwiftUI
-
 struct ContentView: View {
+    
+    @State var showNext: Bool = false
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        
+            ZStack {
+                Image("forest1")
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+                    .opacity(0.9)
+                  
+                Image("BetoBunny")
+                    .resizable()
+                    .scaledToFit()
+                    
+                
+                Button("Iniciar") {
+                    print("iniciado")
+                    showNext = true
+                    
+                }
+                .frame(width: 200, height: 100)
+                .buttonStyle(.glassProminent)
+                .padding(.top, 200)
+                .font(.system(size:15,
+                              weight:.bold,
+                              design:.serif))
+                
+            }
+        
+
+            .fullScreenCover(isPresented:$showNext){
+                Page7()
+            }
         }
-        .padding()
-    }
 }
 
 #Preview {
